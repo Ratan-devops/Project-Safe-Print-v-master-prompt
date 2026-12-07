@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Safe · Print order</title><link rel="stylesheet" href="/style.css?v=4"><link rel="modulepreload" href="/pdf.mjs?v=6.2.108"></head>
+<body><header><a class="brand" aria-label="Project Safe">Project<span>Safe</span></a><div class="access"><span class="dot"></span>Temporary access</div><span id="timer">Checking access</span></header>
+<main><section class="orderbar" id="details" hidden><div class="token"><small>COLLECTION TOKEN</small><strong id="token">—</strong></div><div class="instructions"><h1>Ready for the printer</h1><p id="settings"></p><small>Match these settings in the print dialog.</small></div><button id="print" disabled>Preparing…</button></section>
+<section id="notice" role="status"><span class="spinner" aria-hidden="true"></span><div><h2 id="notice-title">Opening your print order</h2><p id="notice-text">Checking access. Your document will appear here.</p></div><button id="retry" hidden>Try again</button></section>
+<section class="document"><div class="document-top"><span>Document preview</span><span id="progress">Secure viewer</span></div><div id="pages" aria-label="Document pages"></div></section>
+<p class="footnote">Keep this page open until printing finishes. Match the token with the customer before handing over the print.</p></main>
+<footer>Project Safe <span>Private by design. Temporary by default.</span></footer><script type="module" src="/viewer.js?v=4"></script></body></html>

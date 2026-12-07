@@ -1,0 +1,6 @@
+const path=require('path'),fs=require('fs');
+const {chromium}=require(path.join(process.env.NODE_REPL_NODE_MODULE_DIRS,'playwright'));
+const sharp=require('../node_modules/sharp');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const page=await browser.newPage({viewport:{width:1280,height:760},deviceScaleFactor:1});await page.goto(require('url').pathToFileURL(path.resolve('build-demo/slide-review.html')).href);fs.mkdirSync('build-demo/slide-previews',{recursive:true});const montage=[];
+for(let i=1;i<=14;i++){const file=`build-demo/slide-previews/slide-${i}.png`;await page.locator(`#slide${i}`).screenshot({path:file});montage.push({input:await sharp(file).resize(426,240).png().toBuffer(),left:((i-1)%3)*426,top:Math.floor((i-1)/3)*240});}
+const overflow=await page.locator('.txt').evaluateAll(all=>all.filter(x=>x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2).map(x=>({text:x.textContent,slide:x.closest('.slide').id})));console.log(JSON.stringify({approximateTextOverflow:overflow}));await sharp({create:{width:1278,height:1200,channels:3,background:'#dddddd'}}).composite(montage).png().toFile('build-demo/deck-montage.png');await browser.close();})().catch(e=>{console.error(e);process.exitCode=1;});

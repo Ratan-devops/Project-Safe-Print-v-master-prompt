@@ -1,0 +1,69 @@
+{
+  "ppt": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Project Safe GPT/Project-Safe-Features.pptx",
+    "file_id": "file_00000000aac0821182c776bf5ae47be2",
+    "library_file_id": "libfile_72028a18938481919a5c3bb3c9de246d",
+    "file_name": "Project-Safe-Features.pptx",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "6af48f04722c819194642f2dd86724e3",
+    "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "library_artifact_type": "slides",
+    "file_size_bytes": 349964,
+    "external_connectors_accessed": false
+  },
+  "other": {
+    "results": [
+      {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/Project Safe GPT/Project-Safe-Demo.html",
+        "file_id": "file_0000000054f482088bb985e347baf188",
+        "library_file_id": "libfile_879114c145c48191bb1f918c84f0d3ef",
+        "file_name": "Project-Safe-Demo.html",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "6af48f04722c819194642f2dd86724e3",
+        "mime_type": "text/html",
+        "library_artifact_type": "other",
+        "file_size_bytes": 20944
+      },
+      {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/Project Safe GPT/Project-Safe-Updated-Source.zip",
+        "file_id": "file_000000004fd88208a9e14b931a870d8e",
+        "library_file_id": "libfile_e65eb42e14708191b750b5cf47b27d65",
+        "file_name": "Project-Safe-Updated-Source.zip",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "6af48f04722c819194642f2dd86724e3",
+        "mime_type": "application/zip",
+        "library_artifact_type": "other",
+        "file_size_bytes": 47816
+      }
+    ],
+    "warnings": [],
+    "external_connectors_accessed": false
+  }
+}

@@ -1,0 +1,20 @@
+import { qrSvg } from './qr.js';
+const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+export function loginPage(login){
+  const bots=login.bots||{customer:login};
+  const panel=(role,bot)=>{
+    let content='<p>Waiting for WhatsApp login QR. This page refreshes automatically.</p>';
+    if(bot.state==='connected')content='<h3>WhatsApp bot connected</h3><p>Test with Hi or ping from a different WhatsApp account. The bot ignores its own messages.</p>';
+    else if(bot.state==='network-blocked')content='<h3>WhatsApp connection blocked</h3><p>Run the bot from your own PowerShell window. This execution environment denied the connection.</p>';
+    else if(bot.state==='paused'||bot.state==='logged-out')content='<h3>Bot disconnected</h3><p>Choose Generate new QR to link this role, or Reconnect to retry a saved login.</p>';
+    else if(bot.qr)content=`${qrSvg(bot.qr)}<p>On the ${role==='customer'?'existing customer-bot':'second shopkeeper-bot'} phone: WhatsApp → Linked devices → Link a device.</p>`;
+    if(login.control)content+=`<div class="actions"><button data-role="${role}" data-action="regenerate">Generate new QR</button><button data-role="${role}" data-action="logout">Log out</button><button data-role="${role}" data-action="reconnect">Reconnect</button></div>`;
+    const d=bot.diagnostics;
+    const buttonStatus=`Button format: ${escape(bot.buttonFormat||'older build')}<br>Button cards submitted: ${Number(d?.nativeSubmitted)||0}<br>Button sends rejected: ${Number(d?.nativeFailed)||0}<br>Button replies received: ${Number(d?.buttonReplies)||0}<br>`;
+    if(d)content+=`<details open><summary>Bot status</summary><p>Menus: ${bot.menuMode==='compatible'?'Compatible tappable choices':bot.menuMode==='native'?'Native buttons (experimental)':'Single message with buttons (1-3 options); /text for PC fallback'}<br>${buttonStatus}Incoming messages: ${Number(d.received)||0}<br>Own-account messages ignored: ${Number(d.own)||0}<br>Older / duplicate messages ignored: ${Number(d.ignored)||0}<br>Replies submitted: ${Number(d.replies)||0}</p><p>Last issue: ${escape(d.issue||'none')}</p></details>`;
+    return `<section><h2>${role==='customer'?'Customer bot':'Shopkeeper bot'}</h2>${content}</section>`;
+  };
+  let access='Public viewer is NOT configured. Run npm.cmd run whatsapp for links that open on other devices.';
+  if(login.publicUrl)access=`Public viewer configured: ${escape(new URL(login.publicUrl).hostname)}. Availability is checked before sending an order.`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Safe · Connect bots</title><style>body{font:17px system-ui;background:#101b22;color:#e3f3ee;padding:26px;margin:0}main{max-width:1200px;margin:auto}h1{text-align:center}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}section{background:#192a32;padding:24px;border-radius:16px}svg{display:block;background:white;width:min(100%,360px);height:auto;margin:auto;border-radius:10px}p{line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap}button{font:inherit;padding:11px;border:0;border-radius:7px;background:#a8e9be;color:#123525;cursor:pointer}button:disabled{opacity:.4}#notice{white-space:pre-line}small{display:block;margin:20px 0}</style><script src="/login.js" defer></script></head><body><main data-token="${escape(login.csrf||'')}"><h1>Project Safe · Connect both bots</h1><p>Use two different WhatsApp numbers. Customer and shopkeeper logins are managed separately.</p><p id="notice" role="status"></p><div class="panels">${Object.entries(bots).map(([role,bot])=>panel(role,bot)).join('')}</div><p>${access}</p><p>Start: npm.cmd run whatsapp<br>Stop: press Ctrl+C in the bot terminal.</p><small>Keep login QRs private. No password or OTP is required. Counts reset at restart and do not prove delivery to a phone.</small></main></body></html>`;
+}

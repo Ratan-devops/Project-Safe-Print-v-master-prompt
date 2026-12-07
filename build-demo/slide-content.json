@@ -1,0 +1,138 @@
+[
+  {
+    "slide": 1,
+    "title": "Project Safe",
+    "body": [
+      "Customer and shopkeeper walkthrough",
+      "Ratan Naresh Dubey \u00b7 11 November 2026"
+    ]
+  },
+  {
+    "slide": 2,
+    "title": "Interactive HTML demo",
+    "body": [
+      "Open Project-Safe-Demo.html in your browser.",
+      "Keep the HTML beside this PowerPoint so the demo link works.",
+      "All examples are simulated. No messages or real files leave the page."
+    ]
+  },
+  {
+    "slide": 3,
+    "title": "Customer journey",
+    "body": [
+      "Print, enter the shop number and confirm.",
+      "Choose a PDF or send photos in print order.",
+      "Review the destination, copies, colour and paper size before Send."
+    ]
+  },
+  {
+    "slide": 4,
+    "title": "Files and conversion",
+    "body": [
+      "PDF, JPEG and PNG. Up to 16 MiB per file.",
+      "Up to 20 photos per order. Final PDF stays within 16 MiB.",
+      "PDFs allow 1\u2013200 pages. Content checks reject corrupt or unsupported files.",
+      "Source images leave temporary storage after conversion."
+    ]
+  },
+  {
+    "slide": 5,
+    "title": "Settings and clickable menus",
+    "body": [
+      "English, Hindi and Marathi.",
+      "Black & White or Colour. A4 by default, with A3 and Legal.",
+      "Choose 1\u201310 copies. Preferences persist between visits.",
+      "Terminate ends a draft. Optional shortcuts include 1b, b1 and 2 colour."
+    ]
+  },
+  {
+    "slide": 6,
+    "title": "Dispatch and collection",
+    "body": [
+      "Collection tokens use 2\u20133 digits.",
+      "Active tokens are unique per shop. Different shops may reuse the same number.",
+      "The bot omits the customer\u2019s WhatsApp number from the shop notification.",
+      "The server removes active document copies after 15 minutes."
+    ]
+  },
+  {
+    "slide": 7,
+    "title": "Shopkeeper lookup",
+    "body": [
+      "Accepts FT 47, ft47 and find 47.",
+      "Lookup uses the sender\u2019s shop identity.",
+      "The same link keeps its original expiry and opening count.",
+      "A plain text link accompanies the optional Open & Print button."
+    ]
+  },
+  {
+    "slide": 8,
+    "title": "Viewer and printing",
+    "body": [
+      "Refresh reuses the current tab session. A new session consumes another opening.",
+      "The browser attempts the print dialog once per tab session.",
+      "Print now allows a deliberate retry.",
+      "The shop confirms the printer, copies, colour and paper settings."
+    ]
+  },
+  {
+    "slide": 9,
+    "title": "Termination and expiry",
+    "body": [
+      "Delete now and Print received remove the server document copy.",
+      "An open viewer checks status every 30 seconds and when the tab becomes active.",
+      "Connection loss hides the document. A local timer handles expiry.",
+      "Copies already captured or sent to a printer cannot be recalled."
+    ]
+  },
+  {
+    "slide": 10,
+    "title": "Multiple customers",
+    "body": [
+      "Each customer has a separate message queue.",
+      "A verified test lets a second customer proceed during another customer\u2019s slow upload.",
+      "Duplicate IDs and repeated Send actions do not create extra orders.",
+      "The prototype shares one Node.js process and SQLite database. Capacity at heavy load is unmeasured."
+    ]
+  },
+  {
+    "slide": 11,
+    "title": "Limits and recovery",
+    "body": [
+      "Five successful dispatches per customer per day, across all shops. Reset at midnight IST.",
+      "Deleting a submitted order does not refund the allowance. Failed dispatches do not consume it.",
+      "Drafts expire after five minutes without activity. Starting Send protects the draft during dispatch.",
+      "Restart preserves active deadlines, preferences and quotas. Incomplete chat drafts restart at Home."
+    ]
+  },
+  {
+    "slide": 12,
+    "title": "Unsupported input and errors",
+    "body": [
+      "Polls, location, audio, video, stickers and Word files receive an unsupported-type response.",
+      "Invalid or locked files prompt a new PDF or photo upload.",
+      "Ambiguous shortcuts need clarification. The bot accepts harmless spacing and word variations.",
+      "An unavailable public viewer blocks dispatch. Old buttons point customers to the latest menu."
+    ]
+  },
+  {
+    "slide": 13,
+    "title": "Privacy and current boundaries",
+    "body": [
+      "Stored files and link secrets use AES-256-GCM. The server still processes identity and document contents.",
+      "Secret viewer links are separate from short collection tokens. Strong shop authentication is deferred.",
+      "Websites cannot guarantee blocking screenshots, extensions or Save as PDF.",
+      "Baileys controls, public HTTPS access and actual printing still need real-device verification."
+    ]
+  },
+  {
+    "slide": 14,
+    "title": "Next demonstration",
+    "body": [
+      "Try Customer, Shopkeeper, Viewer and Scenarios.",
+      "All features lists the full workflow and its current limits.",
+      "Deferred: shop-selection QR, Word conversion, strong viewer authentication and a native app.",
+      "Local tools require no paid API. A working public HTTPS route is still required for other devices."
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "local_path": "C:\\Users\\ADMIN\\Desktop\\Project safe gpt\\deliverables\\Project-Safe-Updated-Source.zip",
+  "operation": "replace_library_file",
+  "status": "succeeded",
+  "path": "/Project Safe GPT/Project-Safe-Updated-Source.zip",
+  "file_id": "file_00000000cc2c820892498fae774cc4f5",
+  "library_file_id": "libfile_e65eb42e14708191b750b5cf47b27d65",
+  "file_name": "Project-Safe-Updated-Source.zip",
+  "current_version_number": 8,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "8"
+    }
+  ],
+  "directory_id": "6af48f04722c819194642f2dd86724e3",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 89357,
+  "external_connectors_accessed": false
+}
